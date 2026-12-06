@@ -1,4 +1,4 @@
-/* ---------- тема: по умолчанию системная, выбор запоминается ---------- */
+/* ---------- тема: по умолчанию всегда светлая, выбор запоминается ---------- */
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   const btn = document.querySelector("[data-theme-toggle]");
@@ -10,8 +10,7 @@ function initTheme() {
   if (!btn) return;
   let saved = null;
   try { saved = localStorage.getItem("theme"); } catch (e) { /* приватный режим */ }
-  const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  applyTheme(saved === "dark" || saved === "light" ? saved : (systemDark ? "dark" : "light"));
+  applyTheme(saved === "dark" ? "dark" : "light");
   btn.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem("theme", next); } catch (e) { /* ignore */ }
