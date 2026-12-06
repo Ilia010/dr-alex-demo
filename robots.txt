@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dr-alex.me/sitemap.xml
+Sitemap: https://ilia010.github.io/dr-alex-demo/sitemap.xml
