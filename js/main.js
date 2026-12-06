@@ -1,4 +1,4 @@
-/* ---------- тема: по умолчанию всегда светлая, выбор запоминается ---------- */
+/* ---------- тема: всегда светлая при загрузке, тумблер только для проверки ---------- */
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   const btn = document.querySelector("[data-theme-toggle]");
@@ -8,12 +8,9 @@ function applyTheme(theme) {
 function initTheme() {
   const btn = document.querySelector("[data-theme-toggle]");
   if (!btn) return;
-  let saved = null;
-  try { saved = localStorage.getItem("theme"); } catch (e) { /* приватный режим */ }
-  applyTheme(saved === "dark" ? "dark" : "light");
+  applyTheme("light");
   btn.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("theme", next); } catch (e) { /* ignore */ }
     applyTheme(next);
   });
 }
